@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gsearch-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Browser Rendering: drives a headless Chromium at the edge so the Worker can
+  // render google.com and read the live DOM, the same model the Python gsearch
+  // uses locally. Requires Browser Rendering on the account.
+  "browser": {
+    "binding": "BROWSER"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
